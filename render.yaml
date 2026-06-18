@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: recursivemas-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+
+  - type: web
+    name: recursivemas-dashboard
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run streamlit_app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: API_URL
+        value: https://recursivemas-api.onrender.com
+      - key: PYTHON_VERSION
+        value: "3.12.0"
